@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboDog | Code Your Robot Dog</title>
+  <meta name="description" content="Learn to code by programming your very own robot dog. Connect via WiFi or practice in simulation mode." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SPLASH / CONNECT SCREEN                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="connect-screen" class="screen active">
+    <div class="particles" id="particles"></div>
+    <div class="connect-container">
+      <div class="logo-area">
+        <div class="logo-icon" id="logo-pulse">
+          <svg viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="36" stroke="url(#g1)" stroke-width="3" />
+            <path d="M25 50 C25 35, 35 25, 40 25 C45 25, 55 35, 55 50" stroke="url(#g1)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="32" cy="40" r="4" fill="#60a5fa"/>
+            <circle cx="48" cy="40" r="4" fill="#a78bfa"/>
+            <path d="M35 52 Q40 57 45 52" stroke="#f472b6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M20 28 Q18 18 25 22" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M60 28 Q62 18 55 22" stroke="#a78bfa" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="80" y2="80">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="brand">Robo<span class="highlight">Dog</span></h1>
+        <p class="tagline">Code your robot. Watch it come alive.</p>
+      </div>
+
+      <div class="mode-cards">
+        <!-- SIMULATE CARD -->
+        <button class="mode-card" id="btn-simulate" onclick="enterSimulation()">
+          <div class="mode-icon simulate-icon">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="4" y="8" width="32" height="22" rx="3" stroke="currentColor" stroke-width="2"/>
+              <line x1="12" y1="30" x2="28" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="19" r="5" stroke="currentColor" stroke-width="2"/>
+              <path d="M18 19 L22 19 M20 17 L20 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Simulation Mode</h3>
+          <p>Practice coding without a robot. See live animations as your code runs!</p>
+          <span class="mode-badge">No robot needed</span>
+        </button>
+
+        <!-- CONNECT CARD -->
+        <button class="mode-card" id="btn-connect" onclick="showPairPanel()">
+          <div class="mode-icon connect-icon">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M12 28 C12 20, 20 14, 28 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M12 22 C12 18, 16 14, 22 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M12 16 C12 14, 14 14, 16 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="12" cy="30" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>Connect Robot</h3>
+          <p>Pair with your real robot dog over WiFi using the code on the box.</p>
+          <span class="mode-badge live">Live connection</span>
+        </button>
+      </div>
+
+      <!-- PAIR PANEL (hidden by default) -->
+      <div id="pair-panel" class="pair-panel hidden">
+        <button class="back-btn" onclick="hidePairPanel()">← Back</button>
+        <h2>Pair Your Robot</h2>
+        <p class="pair-instructions">Make sure your robot is <strong>turned on</strong> and you're on the <strong>same WiFi network</strong>.</p>
+        
+        <div class="input-group">
+          <label for="robot-ip">Robot IP Address</label>
+          <input type="text" id="robot-ip" placeholder="e.g. 192.168.1.42" autocomplete="off" />
+        </div>
+        
+        <div class="input-group">
+          <label for="pair-code">Pairing Code</label>
+          <div class="code-input-row">
+            <input type="text" id="code-1" class="code-digit" maxlength="1" data-next="code-2" autofocus />
+            <input type="text" id="code-2" class="code-digit" maxlength="1" data-next="code-3" />
+            <input type="text" id="code-3" class="code-digit" maxlength="1" data-next="code-4" />
+            <span class="code-dash">–</span>
+            <input type="text" id="code-4" class="code-digit" maxlength="1" data-next="code-5" />
+            <input type="text" id="code-5" class="code-digit" maxlength="1" data-next="code-6" />
+            <input type="text" id="code-6" class="code-digit" maxlength="1" />
+          </div>
+        </div>
+
+        <button class="connect-btn" id="connect-btn" onclick="pairRobot()">
+          <span class="btn-text">Connect</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+        <p id="pair-status" class="pair-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  MAIN CODING SCREEN                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="coding-screen" class="screen">
+    <!-- TOP NAV -->
+    <nav class="topbar">
+      <div class="topbar-left">
+        <div class="nav-logo">
+          <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+            <circle cx="16" cy="16" r="14" stroke="url(#ng1)" stroke-width="2" />
+            <circle cx="12" cy="15" r="2.5" fill="#60a5fa"/>
+            <circle cx="20" cy="15" r="2.5" fill="#a78bfa"/>
+            <path d="M13 21 Q16 24 19 21" stroke="#f472b6" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="ng1" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="nav-brand">RoboDog</span>
+        </div>
+        <div class="connection-status" id="conn-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Simulation</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="lesson-selector">
+          <button class="lesson-btn active" data-lesson="1" onclick="switchLesson(1)">Lesson 1</button>
+        </div>
+        <button class="icon-btn" id="btn-disconnect" onclick="disconnect()" title="Disconnect & return to start">
+          <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+      <!-- LEFT: LESSON & CODE -->
+      <div class="panel-left">
+        <!-- LESSON CONTENT -->
+        <div class="lesson-scroll" id="lesson-scroll">
+          <div class="lesson-content" id="lesson-content">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: ROBOT PREVIEW -->
+      <div class="panel-right">
+        <div class="robot-preview" id="robot-preview">
+          <div class="preview-header">
+            <h3>🐾 <span id="robot-name-display">Your Robot</span></h3>
+            <span class="preview-mode" id="preview-mode-badge">SIM</span>
+          </div>
+          <div class="robot-canvas-wrap">
+            <canvas id="robot-canvas" width="340" height="300"></canvas>
+          </div>
+          <div class="robot-speech-bubble hidden" id="speech-bubble">
+            <p id="speech-text"></p>
+          </div>
+          <div class="robot-status-bar">
+            <div class="status-item">
+              <span class="status-label">Eyes</span>
+              <span class="status-value" id="eyes-status">normal</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Mood</span>
+              <span class="status-value" id="mood-status">😊</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Motion</span>
+              <span class="status-value" id="motion-status">idle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONSOLE LOG -->
+        <div class="console-panel">
+          <div class="console-header">
+            <span>Console</span>
+            <button class="console-clear" onclick="clearConsole()">Clear</button>
+          </div>
+          <div class="console-output" id="console-output">
+            <div class="console-line info">Welcome to RoboDog! 🐾 Run your first code block above.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="robot.js"></script>
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
